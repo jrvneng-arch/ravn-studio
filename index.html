@@ -62,12 +62,12 @@ main.wrap>#services{background:radial-gradient(ellipse at 88% 43%,#29163f66,tran
 @media(max-width:600px){main.wrap>header{padding-block:28px 36px}main.wrap>section:not(#contact){padding-block:40px}}
 
 /* Actual viewport-width content, not just full-bleed backgrounds. */
-:root{--page-gutter:clamp(16px,3vw,40px)}
+:root{--page-gutter:max(clamp(20px,5vw,64px),calc((100% - 1500px)/2))}
 nav>.wrap{padding-inline:var(--page-gutter)}
 main.wrap>header>div,main.wrap>header>figure{min-width:0}
-main.wrap>header h1{max-width:none}
-main.wrap>header p{max-width:800px}
-@media(min-width:1201px){main.wrap>header figure img{width:min(74%,360px)}#grid:not(.grid-vertical):not(.grid-art){grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.services-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+main.wrap>header h1{max-width:880px}
+main.wrap>header p{max-width:680px}
+@media(min-width:1201px){main.wrap>header figure img{width:min(74%,310px)}#grid:not(.grid-vertical):not(.grid-art){grid-template-columns:repeat(3,minmax(0,1fr))}.services-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.nav-inner{padding-inline:var(--page-gutter)}}
 </style>
 </head>

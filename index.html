@@ -46,7 +46,13 @@ header:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.035;pointe
 @media(hover:hover) and (pointer:fine){.project:hover{border-color:#a15ee1;box-shadow:0 8px 28px #0005;transform:translateY(-4px)}.project:hover .media img{transform:scale(1.045)}.project:hover .play{transform:scale(1.13);background:#7921db;border-color:#c18bff}.brand:hover img{transform:rotate(-5deg) scale(1.06)}}
 @media(prefers-reduced-motion:no-preference){figure img{animation:logo-in .75s cubic-bezier(.2,.75,.2,1) both}.project.card-in{animation:project-in .24s ease-out both}@keyframes logo-in{from{opacity:0;transform:translateY(9px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes project-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
 @media(max-width:600px){#filters{gap:6px}.filter{gap:6px}.filter-count{font-size:10px;min-width:18px}.footer-main{grid-template-columns:1fr 1fr;gap:20px}.footer-main>div:first-child{grid-column:1/-1}.modal-bar,.modal-controls{padding:10px 12px;gap:8px}.modal-controls .btn,.modal-bar .btn{padding:7px 12px;font-size:12px}.viewer-stage{padding:8px}.modal-title-wrap h3{font-size:16px}.modal-position{font-size:11px}.modal-title-wrap{min-width:110px}#modal{width:96%}}
-#fullscreen[hidden]{display:none}</style>
+#fullscreen[hidden]{display:none}
+/* Full-bleed hero: keep content aligned while the background spans the viewport. */
+main.wrap{width:100%;max-width:none}
+main.wrap>section,main.wrap>footer{width:min(92%,1200px);margin-inline:auto}
+main.wrap>header{width:100%;padding-inline:max(4%,calc((100% - 1200px)/2));background:radial-gradient(ellipse at 68% 50%,#2b113e 0,transparent 68%)}
+main.wrap>header:before{mask-image:radial-gradient(ellipse at 72% 48%,black,transparent 70%)}
+</style>
 </head>
 <body>
 <nav><div class="wrap nav-inner"><a class="brand" href="#" aria-label="RAVN Studio home"><img src="r.svg" alt="">RAVN STUDIO</a><div class="nav-links"><a href="#work">Portfolio</a><a href="#about">About</a><a href="#services">Services</a><a class="btn primary" href="#contact">Contact</a></div></div></nav>

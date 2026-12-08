@@ -52,6 +52,14 @@ main.wrap{width:100%;max-width:none}
 main.wrap>section,main.wrap>footer{width:min(92%,1200px);margin-inline:auto}
 main.wrap>header{width:100%;padding-inline:max(4%,calc((100% - 1200px)/2));background:radial-gradient(ellipse at 68% 50%,#2b113e 0,transparent 68%)}
 main.wrap>header:before{mask-image:radial-gradient(ellipse at 72% 48%,black,transparent 70%)}
+
+/* More compact opening and seamless, edge-to-edge section transitions. */
+@media(min-width:601px){main.wrap>header{padding-block:clamp(46px,5.1vw,78px)}}
+main.wrap>section:not(#contact){width:100%;margin-inline:0;padding-inline:max(4%,calc((100% - 1200px)/2));border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,#30263d 15%,#30263d 85%,transparent) 1}
+main.wrap>#work{background:radial-gradient(ellipse at 87% 18%,#29143c45,transparent 62%),linear-gradient(180deg,transparent,#150e1d26 55%,transparent)}
+main.wrap>#about{background:radial-gradient(ellipse at 12% 48%,#32154a75,transparent 64%),linear-gradient(180deg,transparent,#1d132957 45%,transparent)}
+main.wrap>#services{background:radial-gradient(ellipse at 88% 43%,#29163f66,transparent 65%),linear-gradient(180deg,transparent,#170e222e 55%,transparent)}
+@media(max-width:600px){main.wrap>header{padding-block:28px 36px}main.wrap>section:not(#contact){padding-block:40px}}
 </style>
 </head>
 <body>

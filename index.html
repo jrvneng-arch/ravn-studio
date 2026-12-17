@@ -95,12 +95,35 @@ main.wrap>header p{max-width:680px}
 .viewer-stage:fullscreen iframe.wedding-player:not(.vertical-player){width:min(100%,74vh)}
 main.wrap>header figure.portrait img{width:min(100%,480px);height:auto;display:block}
 @media(max-width:600px){main.wrap>header figure.portrait img{width:min(54vw,218px)}main.wrap>header{padding-top:18px;gap:0}}
+
+/* Keep the motion layer in the portrait's grid cell, behind the WebP. */
+header figure.portrait{isolation:isolate;grid-template-columns:minmax(0,1fr)}
+header figure.portrait>img,header figure.portrait>.edit-motion{grid-area:1/1}
+header figure.portrait>img{position:relative;z-index:1}
+.edit-motion{width:min(100%,480px);height:auto;overflow:visible;pointer-events:none}
+@media(max-width:600px){.edit-motion{width:min(54vw,218px)}}
+@media(prefers-reduced-motion:no-preference){
+  .edit-motion .trace{animation:ravn-trace 14s linear infinite}
+  .edit-motion .pulse{transform-box:fill-box;transform-origin:center;animation:ravn-meter 1.4s ease-in-out infinite alternate}
+  .edit-motion .pulse:nth-child(3n){animation-delay:-.95s;animation-duration:.89s}
+  .edit-motion .pulse:nth-child(3n+1){animation-delay:-.48s;animation-duration:1.18s}
+}
+@keyframes ravn-trace{to{stroke-dashoffset:-100}}
+@keyframes ravn-meter{from{transform:scaleY(.36)}to{transform:scaleY(1.12)}}
 </style>
 </head>
 <body>
 <nav><div class="wrap nav-inner"><a class="brand" href="#" aria-label="RAVN Studio home"><img src="midnight-raven.svg" alt="">RAVN STUDIO</a><div class="nav-links"><a href="#work">Portfolio</a><a href="#about">About</a><a href="#services">Services</a><a class="btn primary" href="#contact">Contact</a></div></div></nav>
 <main class="wrap">
-<header><div><div class="eyebrow">Raven Englisa · Freelance video editor</div><h1>Turning raw footage into <em>videos worth watching.</em></h1><p class="hero-tagline">Your footage. My edit. Your story.</p><p>Video editing for YouTube creators, software companies, and brands that want to educate, engage, and grow their audience.</p><div class="hero-actions"><a class="btn primary" href="#work">View my work ↓</a><a class="btn" href="#contact">Hire me ↗</a></div></div><figure class="portrait"><img src="raven-portrait.webp" width="960" height="1200" fetchpriority="high" alt="Raven Englisa wearing a black hoodie with the embroidered RAVN Studio emblem"></figure></header>
+<header><div><div class="eyebrow">Raven Englisa · Freelance video editor</div><h1>Turning raw footage into <em>videos worth watching.</em></h1><p class="hero-tagline">Your footage. My edit. Your story.</p><p>Video editing for YouTube creators, software companies, and brands that want to educate, engage, and grow their audience.</p><div class="hero-actions"><a class="btn primary" href="#work">View my work ↓</a><a class="btn" href="#contact">Hire me ↗</a></div></div><figure class="portrait"><svg class="edit-motion" viewBox="0 0 400 500" aria-hidden="true" focusable="false" fill="none">
+<defs><radialGradient id="ravn-aura"><stop stop-color="#9229ff" stop-opacity=".48"/><stop offset="1" stop-color="#771be6" stop-opacity="0"/></radialGradient></defs>
+<circle cx="200" cy="195" r="217" fill="url(#ravn-aura)"/>
+<g transform="rotate(-19 200 176)" stroke="#b477ff">
+<ellipse cx="200" cy="176" rx="195" ry="94" opacity=".36"/>
+<ellipse class="trace" cx="200" cy="176" rx="195" ry="94" pathLength="100" stroke-dasharray="8 2 .5 39.5" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M5 169l7 7-7 7-7-7zM395 169l7 7-7 7-7-7z" fill="#d8baff"/>
+</g>
+<g fill="#b588ff" opacity=".8"><g transform="translate(6 169) scale(1 1)"><rect class="pulse" x="0" y="-2" width="2.5" height="4" rx="1.25"/><rect class="pulse" x="5" y="-4.5" width="2.5" height="9" rx="1.25"/><rect class="pulse" x="10" y="-8" width="2.5" height="16" rx="1.25"/><rect class="pulse" x="15" y="-4" width="2.5" height="8" rx="1.25"/><rect class="pulse" x="20" y="-12.5" width="2.5" height="25" rx="1.25"/><rect class="pulse" x="25" y="-22" width="2.5" height="44" rx="1.25"/><rect class="pulse" x="30" y="-9.5" width="2.5" height="19" rx="1.25"/><rect class="pulse" x="35" y="-17.5" width="2.5" height="35" rx="1.25"/><rect class="pulse" x="40" y="-30" width="2.5" height="60" rx="1.25"/><rect class="pulse" x="45" y="-14" width="2.5" height="28" rx="1.25"/><rect class="pulse" x="50" y="-7" width="2.5" height="14" rx="1.25"/><rect class="pulse" x="55" y="-16.5" width="2.5" height="33" rx="1.25"/><rect class="pulse" x="60" y="-10.5" width="2.5" height="21" rx="1.25"/><rect class="pulse" x="65" y="-5" width="2.5" height="10" rx="1.25"/><rect class="pulse" x="70" y="-9" width="2.5" height="18" rx="1.25"/><rect class="pulse" x="75" y="-3.5" width="2.5" height="7" rx="1.25"/><rect class="pulse" x="80" y="-2" width="2.5" height="4" rx="1.25"/></g><g transform="translate(394 208) scale(-1 1)"><rect class="pulse" x="0" y="-2" width="2.5" height="4" rx="1.25"/><rect class="pulse" x="5" y="-4.5" width="2.5" height="9" rx="1.25"/><rect class="pulse" x="10" y="-8" width="2.5" height="16" rx="1.25"/><rect class="pulse" x="15" y="-4" width="2.5" height="8" rx="1.25"/><rect class="pulse" x="20" y="-12.5" width="2.5" height="25" rx="1.25"/><rect class="pulse" x="25" y="-22" width="2.5" height="44" rx="1.25"/><rect class="pulse" x="30" y="-9.5" width="2.5" height="19" rx="1.25"/><rect class="pulse" x="35" y="-17.5" width="2.5" height="35" rx="1.25"/><rect class="pulse" x="40" y="-30" width="2.5" height="60" rx="1.25"/><rect class="pulse" x="45" y="-14" width="2.5" height="28" rx="1.25"/><rect class="pulse" x="50" y="-7" width="2.5" height="14" rx="1.25"/><rect class="pulse" x="55" y="-16.5" width="2.5" height="33" rx="1.25"/><rect class="pulse" x="60" y="-10.5" width="2.5" height="21" rx="1.25"/><rect class="pulse" x="65" y="-5" width="2.5" height="10" rx="1.25"/><rect class="pulse" x="70" y="-9" width="2.5" height="18" rx="1.25"/><rect class="pulse" x="75" y="-3.5" width="2.5" height="7" rx="1.25"/><rect class="pulse" x="80" y="-2" width="2.5" height="4" rx="1.25"/></g></g></svg><img src="raven-portrait.webp" width="960" height="1200" fetchpriority="high" alt="Raven Englisa wearing a black hoodie with the embroidered RAVN Studio emblem"></figure></header>
 <section id="work"><div class="section-header"><div><span class="eyebrow">PORTFOLIO</span><h2>Selected work</h2></div><p>Explore my edits and design work by category.</p></div><a class="btn primary comparison-jump" href="#before-after">Watch Before &amp; After ↓</a><div id="filters" aria-label="Filter portfolio"></div><div id="design-filters" aria-label="Graphic design categories" hidden></div><p id="filter-summary" aria-live="polite"></p><div id="grid"></div><button id="more" class="btn" type="button">Show more ↓</button>
 <div id="before-after" class="comparison-feature" aria-labelledby="comparison-heading">
 <div class="comparison-feature-heading"><div><span class="eyebrow">BEFORE &amp; AFTER</span><h3 id="comparison-heading">INNAJAM Music</h3></div><p>From original footage to the finished music video.</p></div>

@@ -110,7 +110,18 @@ header figure.portrait>img{position:relative;z-index:1}
 }
 @keyframes ravn-trace{to{stroke-dashoffset:-100}}
 @keyframes ravn-meter{from{transform:scaleY(.36)}to{transform:scaleY(1.12)}}
-.hero-video{grid-area:1/1;display:block;width:min(100%,480px);height:auto;aspect-ratio:4/3;object-fit:contain;background:#08080e;border-radius:20px;position:relative;z-index:2}#about .about-portrait{float:right;width:min(36%,320px);height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px;margin:0 0 24px 36px;box-shadow:0 20px 60px #0008}#about::after{content:"";display:block;clear:both}.media.short-form{aspect-ratio:9/16;background:radial-gradient(circle at 50% 35%,#29203c,#100b19 70%)}.media.short-form .inner,.grid.vertical .media.short-form .inner{box-sizing:border-box;position:absolute;inset:10px;margin:auto;height:calc(100% - 20px);width:auto;max-width:calc(100% - 20px);aspect-ratio:9/19.5;border:6px solid #17161d;border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px #777,0 16px 35px #0008;background:#08080b}.media.short-form .inner::after{content:"";position:absolute;z-index:3;top:4px;left:50%;transform:translateX(-50%);width:30%;height:8px;border-radius:999px;background:#111}.media.short-form .inner img,.media.short-form .inner video{object-fit:cover}@media(max-width:700px){#about .about-portrait{float:none;width:min(100%,320px);display:block;margin:0 0 28px}} </style>
+.hero-video{grid-area:1/1;display:block;width:min(100%,480px);height:auto;aspect-ratio:4/3;object-fit:contain;background:#08080e;border-radius:20px;position:relative;z-index:2}#about .about-portrait{float:right;width:min(36%,320px);height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px;margin:0 0 24px 36px;box-shadow:0 20px 60px #0008}#about::after{content:"";display:block;clear:both}.media.short-form{aspect-ratio:9/16;background:radial-gradient(circle at 50% 35%,#29203c,#100b19 70%)}.media.short-form .inner,.grid.vertical .media.short-form .inner{box-sizing:border-box;position:absolute;inset:10px;margin:auto;height:calc(100% - 20px);width:auto;max-width:calc(100% - 20px);aspect-ratio:9/19.5;border:6px solid #17161d;border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px #777,0 16px 35px #0008;background:#08080b}.media.short-form .inner::after{content:"";position:absolute;z-index:3;top:4px;left:50%;transform:translateX(-50%);width:30%;height:8px;border-radius:999px;background:#111}.media.short-form .inner img,.media.short-form .inner video{object-fit:cover}@media(max-width:700px){#about .about-portrait{float:none;width:min(100%,320px);display:block;margin:0 0 28px}} /* Portfolio layout */
+@media (min-width:701px){main.wrap>header{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}main.wrap>header>div{min-width:0}main.wrap>header figure.portrait{width:100%;max-width:none;margin:0}main.wrap>header figure.portrait video{width:100%;max-width:100%;height:auto;max-height:none;aspect-ratio:4/3}}
+#about .about-visual{position:relative;isolation:isolate;float:right;width:min(36%,320px);margin:0 0 24px 36px}
+#about .about-visual .edit-motion{position:absolute;top:-8%;left:-12%;width:124%;height:116%;max-width:none;z-index:0}
+#about .about-visual .about-portrait{position:relative;z-index:1;float:none;display:block;width:100%;margin:0}
+@media (max-width:700px){#about .about-visual{float:none;width:min(100%,320px);margin:0 auto 28px}}
+.media:not(.short-form):not(.art){background:radial-gradient(ellipse at center,#29213c,#0b0a10);overflow:hidden}
+.media:not(.short-form):not(.art) .inner{position:absolute;inset:5% 8% auto;width:84%;height:84%;aspect-ratio:auto;margin:0;border:5px solid #171622;border-bottom-width:8px;border-radius:8px 8px 4px 4px;background:#08080e;box-shadow:0 7px 18px #0009;overflow:hidden}
+.media:not(.short-form):not(.art)::after{content:"";position:absolute;left:4%;right:4%;top:89%;height:5%;border-radius:0 0 50% 50%;background:linear-gradient(#888795,#393846 55%,#1c1b24);box-shadow:0 5px 10px #0009;pointer-events:none}
+@media (max-width:700px){main.wrap>header{grid-template-columns:minmax(0,1fr);gap:24px}main.wrap>header figure.portrait{width:100%;margin:0}main.wrap>header figure.portrait video{width:100%;max-width:480px;height:auto;max-height:none}}
+#grid>.project{align-self:start}
+</style>
 </head>
 <body>
 <nav><div class="wrap nav-inner"><a class="brand" href="#" aria-label="RAVN Studio home"><img src="midnight-raven.svg" alt="">RAVN STUDIO</a><div class="nav-links"><a href="#work">Portfolio</a><a href="#about">About</a><a href="#services">Services</a><a class="btn primary" href="#contact">Contact</a></div></div></nav>
@@ -188,4 +199,5 @@ window.addEventListener('hashchange',showWedding);
 modal.addEventListener('close',()=>{if(location.hash==='#regine-paulo')history.replaceState(null,'','#work')});
 showWedding();
 </script>
+<script>(()=>{const image=document.querySelector('#about .about-portrait');const motion=document.querySelector('header .edit-motion');if(!image||!motion)return;const frame=document.createElement('div');frame.className='about-visual';image.before(frame);frame.append(motion,image)})();</script>
 </body></html>
